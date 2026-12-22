@@ -189,6 +189,7 @@ export function validLog(l: unknown): l is WorkoutLog {
     (!x.title || textOK(x.title, 160)) &&
     (!x.cycleId || textOK(x.cycleId, 80)) &&
     (!x.plannedDate || validDate(x.plannedDate)) &&
+    (!x.extraWorkoutKind || ['return', 'no-legs', 'no-upper'].includes(x.extraWorkoutKind)) &&
     (!x.wellbeing || ['good', 'normal', 'hard'].includes(x.wellbeing))
   );
 }
@@ -213,6 +214,7 @@ export function validWorkout(a: unknown): a is WorkoutSession {
     (!x.title || textOK(x.title, 160)) &&
     (!x.cycleId || textOK(x.cycleId, 80)) &&
     (!x.plannedDate || validDate(x.plannedDate)) &&
+    (!x.extraWorkoutKind || ['return', 'no-legs', 'no-upper'].includes(x.extraWorkoutKind)) &&
     numberOK(x.started, 0, Date.now() + 60000) &&
     optNum(x.ended, 0, 9999999999999) &&
     Array.isArray(x.steps) &&

@@ -15,6 +15,7 @@ import {
 } from '../src/engine/progression';
 import {
   buildSessionPlan,
+  makeExtraWorkout,
   makeReturnWorkout,
   makeWorkout,
 } from '../src/engine/session';
@@ -27,6 +28,7 @@ import {
   recoverState,
   saveState,
   validState,
+  validWorkout,
 } from '../src/engine/storage';
 import {buildCooldown, buildWarmup} from '../src/engine/warmup';
 import {
@@ -433,6 +435,33 @@ test('Return workout scales chosen core exercise and legacy band strings parse c
     bandResist: 'Зелена',
     bandAttach: 'Стопа',
   });
+});
+
+test('Extra workouts (no-legs & no-upper) isolate target muscles, validate cleanly, and include targeted warmups', () => {
+  const s = baseState();
+
+  const noLegs = makeExtraWorkout('no-legs', s, '2026-12-22', 10000);
+  assert.equal(validWorkout(noLegs), true);
+  assert.equal(noLegs.extraWorkoutKind, 'no-legs');
+  assert.equal(noLegs.returnWorkout, false);
+  assert.ok(noLegs.steps.some((st) => st.name.includes('Віджимання')));
+  assert.ok(noLegs.steps.some((st) => st.name.includes('Тяга резинки')));
+  assert.equal(
+    noLegs.steps.some((st) => /присідан|випади|сідничний міст|підйоми на носки|стриб/i.test(st.name)),
+    false,
+  );
+
+  const noUpper = makeExtraWorkout('no-upper', s, '2026-12-22', 10000);
+  assert.equal(validWorkout(noUpper), true);
+  assert.equal(noUpper.extraWorkoutKind, 'no-upper');
+  assert.equal(noUpper.returnWorkout, false);
+  assert.ok(noUpper.steps.some((st) => st.name.includes('Присідання')));
+  assert.ok(noUpper.steps.some((st) => st.name.includes('Зворотні випади')));
+  assert.ok(noUpper.steps.some((st) => st.name.includes('Сідничний міст')));
+  assert.equal(
+    noUpper.steps.some((st) => /віджиман|підтягуван|тяга резинки|колесо/i.test(st.name)),
+    false,
+  );
 });
 
 console.log(`\nAll ${passed} tests passed!`);

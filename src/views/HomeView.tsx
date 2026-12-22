@@ -5,7 +5,9 @@ import {
   HelpCircle,
   Play,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
 } from 'lucide-react';
 import {useMemo, useState} from 'react';
 import {
@@ -18,8 +20,8 @@ import {
 } from '../data/program';
 import {calendarMonday, cycleDaysFor, dateISO} from '../engine/calendar';
 import {daysSinceLastWorkout, pullPlan} from '../engine/progression';
-import {buildSessionPlan} from '../engine/session';
-import type {ForgeState, SessionRow, TabRoute} from '../types/forge';
+import {buildExtraWorkoutSession, buildSessionPlan} from '../engine/session';
+import type {ExtraWorkoutKind, ForgeState, SessionRow, TabRoute} from '../types/forge';
 
 interface HomeViewProps {
   state: ForgeState;
@@ -28,7 +30,7 @@ interface HomeViewProps {
   onSelectWeek: (week: number) => void;
   onSelectDay: (day: number) => void;
   onStartWorkout: (day: number) => void;
-  onStartReturnWorkout: () => void;
+  onStartExtraWorkout: (kind: ExtraWorkoutKind) => void;
   onResumeWorkout: () => void;
   onOpenExerciseHelp: (name: string, note?: string) => void;
   onNavigate: (route: TabRoute) => void;
@@ -66,13 +68,15 @@ export function HomeView({
   onSelectWeek,
   onSelectDay,
   onStartWorkout,
-  onStartReturnWorkout,
+  onStartExtraWorkout,
   onResumeWorkout,
   onOpenExerciseHelp,
   onNavigate,
   onOpenInstall,
   onDismissInstall,
 }: HomeViewProps) {
+  const [activeSection, setActiveSection] = useState<'main' | 'extra'>('main');
+  const [expandedExtra, setExpandedExtra] = useState<ExtraWorkoutKind | null>(null);
   const [showPicker, setShowPicker] = useState(false);
   const [showAllExercises, setShowAllExercises] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<'progress' | 'coach' | 'table' | null>(null);
@@ -227,6 +231,195 @@ export function HomeView({
         </section>
       )}
 
+      <div
+        role="tablist"
+        aria-label="Розділ тренувань"
+        className="grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#191D16] p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === 'main'}
+          onClick={() => setActiveSection('main')}
+          className={`min-h-[44px] rounded-lg px-3 py-2 text-xs sm:text-sm font-bold transition-colors ${
+            activeSection === 'main'
+              ? 'bg-[#CEFA42] text-[#111310]'
+              : 'text-[#9FA995] hover:text-[#F2F6EB]'
+          }`}
+        >
+          Основні тренування
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === 'extra'}
+          onClick={() => setActiveSection('extra')}
+          className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-bold transition-colors ${
+            activeSection === 'extra'
+              ? 'bg-[#CEFA42] text-[#111310]'
+              : 'text-[#9FA995] hover:text-[#F2F6EB]'
+          }`}
+        >
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span>Додатково</span>
+          {showReturnHint && activeSection !== 'extra' && (
+            <span
+              aria-label="Рекомендовано втягувальне"
+              className="h-2 w-2 rounded-full bg-[#CEFA42] shrink-0"
+            />
+          )}
+        </button>
+      </div>
+
+      {activeSection === 'extra' ? (
+        <div className="space-y-3">
+          <div className="rounded-xl border border-white/10 bg-[#191D16] px-3.5 py-2.5 text-xs text-[#9FA995]">
+            Окремі тренування поза основною чергою (цикл А/Б/В не збивається): для повернення після перерви або якщо є кріпатура в ногах чи верхній частині тіла.
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 items-start">
+            {(
+              [
+                {
+                  kind: 'return' as ExtraWorkoutKind,
+                  badge: showReturnHint ? 'Рекомендовано' : 'Після перерви',
+                  badgeHighlight: showReturnHint,
+                  title: 'Давно не займався',
+                  subtitle: 'Легке втягувальне на все тіло (50–60% норми), щоб повернутися без кріпатури.',
+                  icon: RotateCcw,
+                },
+                {
+                  kind: 'no-legs' as ExtraWorkoutKind,
+                  badge: 'Кріпатура в ногах',
+                  badgeHighlight: false,
+                  title: 'Без ніг (верх і кор)',
+                  subtitle: 'Тяги/підтягування, віджимання й прес. Жодних присідань, випадів чи стрибків.',
+                  icon: ShieldCheck,
+                },
+                {
+                  kind: 'no-upper' as ExtraWorkoutKind,
+                  badge: 'Кріпатура у верху',
+                  badgeHighlight: false,
+                  title: 'Без верху (ноги і кор)',
+                  subtitle: 'Присідання, випади, сідничний міст, литки й прес лежачи. Руки та плечі відпочивають.',
+                  icon: ShieldCheck,
+                },
+              ] as const
+            ).map(({kind, badge, badgeHighlight, title, subtitle, icon: Icon}) => {
+              const extraPlan = buildExtraWorkoutSession(kind, state);
+              const extraPreview = sessionPreviewRows(extraPlan.rows, 4);
+              const isExpanded = expandedExtra === kind;
+
+              return (
+                <section
+                  key={kind}
+                  className={`rounded-2xl border p-4 space-y-3 bg-[#191D16] ${
+                    badgeHighlight ? 'border-[#CEFA42]/50' : 'border-white/10'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        badgeHighlight
+                          ? 'bg-[#CEFA42]/20 text-[#CEFA42] border border-[#CEFA42]/40'
+                          : 'bg-[#21271D] text-[#DCE3D3] border border-white/10'
+                      }`}
+                    >
+                      <Icon className="w-3 h-3 text-[#CEFA42]" />
+                      {badge}
+                    </span>
+                    <span className="font-mono tabular-nums text-[11px] text-[#9FA995]">
+                      {extraPlan.minutes} хв
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 className="font-display text-xl font-bold text-[#F2F6EB] leading-tight">
+                      {title}
+                    </h2>
+                    <p className="text-xs text-[#9FA995] mt-1 leading-snug">{subtitle}</p>
+                  </div>
+
+                  <div className="divide-y divide-white/10 border-y border-white/10">
+                    {extraPreview.map((row, idx) => (
+                      <div
+                        key={`${row.name}-${idx}`}
+                        className="flex items-center justify-between gap-2 py-1.5 text-xs"
+                      >
+                        <span className="text-[#DCE3D3] truncate">{row.name}</span>
+                        <strong className="font-mono tabular-nums text-[11px] text-[#CEFA42] shrink-0">
+                          {row.sets}
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onStartExtraWorkout(kind)}
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-[#CEFA42] px-4 py-2.5 text-sm font-bold text-[#111310] hover:bg-[#d8fc64] active:scale-[0.99] transition-transform"
+                  >
+                    <Play className="w-4 h-4 fill-current" />
+                    <span>Почати</span>
+                  </button>
+
+                  <div className="border-t border-white/10 pt-1">
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => setExpandedExtra((prev) => (prev === kind ? null : kind))}
+                      className="min-h-[38px] w-full flex items-center justify-between text-xs font-semibold text-[#CEFA42]"
+                    >
+                      <span>Усі вправи й техніка ({extraPlan.rows.length})</span>
+                      {isExpanded ? (
+                        <ChevronUp className="w-4 h-4" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4" />
+                      )}
+                    </button>
+
+                    {isExpanded && (
+                      <div className="mt-1 divide-y divide-white/10 border-t border-white/10">
+                        {extraPlan.rows.map((row, idx) => (
+                          <div
+                            key={`${row.name}-${idx}`}
+                            className="py-2 flex items-start justify-between gap-2"
+                          >
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-[#F2F6EB]">{row.name}</p>
+                              <p className="text-[11px] text-[#9FA995] leading-snug mt-0.5">
+                                {row.note}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <div className="text-right">
+                                <span className="block font-mono tabular-nums text-xs font-bold text-[#CEFA42]">
+                                  {row.sets}
+                                </span>
+                                <span className="block text-[10px] text-[#9FA995]">
+                                  відп. {row.rest}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => onOpenExerciseHelp(row.name, row.note)}
+                                aria-label={`Техніка: ${row.name}`}
+                                className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-white/10 bg-[#21271D] text-[#CEFA42]"
+                              >
+                                <HelpCircle className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-3.5 items-start">
         {/* Left / Primary Card: Next in Queue */}
         <section className="rounded-2xl border border-[#CEFA42]/35 bg-[#191D16] p-4 space-y-3">
@@ -315,31 +508,25 @@ export function HomeView({
               <span>Почати заняття {cycleLabel}</span>
             </button>
 
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                aria-expanded={showPicker}
-                onClick={() => setShowPicker((v) => !v)}
-                className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#21271D] px-2.5 py-2 text-xs font-semibold text-[#F2F6EB] hover:border-[#CEFA42]/50 whitespace-nowrap"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#CEFA42] shrink-0" />
-                <span className="truncate">Обрати інше заняття</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onStartReturnWorkout}
-                className="min-h-[42px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#21271D] px-2.5 py-2 text-xs font-semibold text-[#F2F6EB] hover:border-[#CEFA42]/50 whitespace-nowrap"
-              >
-                <RotateCcw className="w-3.5 h-3.5 text-[#CEFA42] shrink-0" />
-                <span className="truncate">Давно не займався</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-expanded={showPicker}
+              onClick={() => setShowPicker((v) => !v)}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-[#21271D] px-3 py-2 text-xs font-semibold text-[#F2F6EB] hover:border-[#CEFA42]/50 whitespace-nowrap"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#CEFA42] shrink-0" />
+              <span>Обрати інше заняття в циклі</span>
+            </button>
 
             {showReturnHint && (
-              <p className="text-[11px] text-[#9FA995] leading-snug">
-                Перерва понад 7 днів — почни з легкого втягування без кріпатури
-              </p>
+              <button
+                type="button"
+                onClick={() => setActiveSection('extra')}
+                className="w-full text-left rounded-xl border border-[#CEFA42]/30 bg-[#1E2616]/70 px-3 py-2 text-[11px] text-[#DCE3D3] hover:border-[#CEFA42]/60 flex items-center justify-between gap-2"
+              >
+                <span>Перерва понад 7 днів — почни з легкого втягування у «Додатково»</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#CEFA42] shrink-0" />
+              </button>
             )}
           </div>
 
@@ -570,6 +757,7 @@ export function HomeView({
           )}
         </aside>
       </div>
+      )}
     </div>
   );
 }

@@ -1,8 +1,11 @@
+import {PREP_LIBRARY} from '../data/exercises';
 import {MOVES, PROFILE, PROGRAM_REVISION, PROGRAM_TARGETS, TECHNIQUE} from '../data/program';
 import type {
+  ExtraWorkoutKind,
   ForgeState,
   SessionPlan,
   SessionRow,
+  WarmupPart,
   WorkoutSession,
   WorkoutStep,
 } from '../types/forge';
@@ -149,6 +152,7 @@ export function buildReturnWorkoutSession(state: ForgeState): SessionPlan {
     type: 'return',
     isReturnWorkout: true,
     returnWorkout: true,
+    extraWorkoutKind: 'return',
     title: 'Втягувальне (Full-Body)',
     minutes: '20–25',
     warmup: {
@@ -160,6 +164,349 @@ export function buildReturnWorkoutSession(state: ForgeState): SessionPlan {
     cooldown: null,
     rows,
   };
+}
+
+function makePrepWarmupParts(items: readonly (readonly [string, number])[]): WarmupPart[] {
+  return items.map(([key, seconds]) => {
+    const x = PREP_LIBRARY[key];
+    return {
+      key,
+      name: x.name,
+      seconds,
+      manual: !!x.reps,
+      dose: x.tech,
+      why: x.why,
+      note:
+        x.why +
+        ' ' +
+        x.tech +
+        (x.reps ? ' Час — вікно, а не вимога поспішати. Підтвердь завершення, коли закінчиш.' : ''),
+      tags: x.tags,
+      joints: x.joints,
+      muscles: x.muscles,
+      pattern: x.pattern,
+      difficulty: x.difficulty,
+      equipment: x.equipment,
+    };
+  });
+}
+
+export function buildNoLegsWorkoutSession(state: ForgeState, today = dateISO()): SessionPlan {
+  const plan = pullPlan(state.week, 0, state, today);
+  const foundation = plan.mode === 'foundation';
+  const equipment = state.warmupPrefs?.equipment ?? {bar: true, band: true, wheel: true};
+  const isDeadbug = state.coach?.core === 'deadbug';
+
+  const warmItems: [string, number][] = [
+    ['shoulders', 45],
+    ['wrists', 45],
+    ['chest', 45],
+    ['rotatorCuff', 55],
+    ['wristLoad', 45],
+    [equipment.bar && equipment.band ? 'latPrep' : 'wallScap', 50],
+    ['pushPrep', 50],
+  ];
+  const warmParts = makePrepWarmupParts(warmItems);
+  const warmSeconds = warmParts.reduce((n, p) => n + p.seconds, 0);
+
+  const warm = makeRow(
+    'Розминка верху й плечей',
+    `${Math.ceil(warmSeconds / 60)} хв`,
+    '—',
+    'Цільовий прогрів плечей, лопаток, кистей, грудей і спини. Ноги не навантажуються.',
+    {
+      kind: 'warm',
+      seconds: warmSeconds,
+      parts: warmParts,
+      dynamicWarmup: true,
+    },
+  );
+
+  const reps = (
+    name: string,
+    sets: number,
+    n: number,
+    rest = 60,
+    note = '',
+    extra: Partial<SessionRow> = {},
+  ) => {
+    const effN = getGlobalExerciseTarget(name, n, state.exerciseProgress);
+    const maxReps = extra.repsMax ? Math.max(effN, extra.repsMax) : undefined;
+    return makeRow(
+      name,
+      `${sets} × ${effN}${maxReps ? '–' + maxReps : ''}${extra.perSide ? ' на сторону' : ''}`,
+      `${rest} с`,
+      note,
+      {
+        kind: 'reps',
+        setsCount: sets,
+        reps: effN,
+        restSeconds: rest,
+        ...extra,
+        repsMax: maxReps,
+      },
+    );
+  };
+
+  const rows: SessionRow[] = [warm];
+
+  if (foundation) {
+    plan.targets.forEach((n, i) =>
+      rows.push(
+        reps(
+          'Тяга резинки зверху до грудей',
+          1,
+          n,
+          75,
+          'Легкий натяг, плавно тягни лікті вниз до боків. Ноги вільні, працює спина й руки.',
+          {
+            mainPull: true,
+            foundation: true,
+            exerciseId: 'band-pulldown',
+            setNumber: i + 1,
+            totalSets: plan.targets.length,
+            restAfter: true,
+          },
+        ),
+      ),
+    );
+    rows.push(
+      reps(
+        'Часткове підтягування з резинкою',
+        2,
+        1,
+        120,
+        'Опційно: короткий контрольований рух без розгойдування. За потреби пропусти.',
+        {assistance: 'band-partial', foundation: true, optional: true},
+      ),
+    );
+  } else {
+    plan.targets.forEach((n, i) =>
+      rows.push(
+        reps(
+          plan.mode === 'band' ? 'Підтягування з резинкою' : 'Строгі підтягування',
+          1,
+          n,
+          150,
+          `Підхід ${i + 1}/${plan.targets.length}. Повна амплітуда, без розгойдування.`,
+          {
+            assistance: plan.mode === 'band' ? 'band' : 'none',
+            bucket: 'pull',
+            mainPull: true,
+            setNumber: i + 1,
+            totalSets: plan.targets.length,
+            restAfter: true,
+            restSeconds: 150,
+          },
+        ),
+      ),
+    );
+    rows.push(
+      reps(
+        'Лопаткові підтягування',
+        PROGRAM_TARGETS.scapPullups.sets,
+        PROGRAM_TARGETS.scapPullups.reps,
+        PROGRAM_TARGETS.scapPullups.rest,
+        'Лікті прямі, плавний короткий рух лопатками.',
+      ),
+    );
+  }
+
+  rows.push(
+    reps(
+      'Віджимання від підлоги',
+      PROGRAM_TARGETS.pushups.sets,
+      PROGRAM_TARGETS.pushups.reps,
+      PROGRAM_TARGETS.pushups.rest,
+      'Повна амплітуда, запас 1–2 повторення. Ноги не перенапружуй.',
+      {repsMax: PROGRAM_TARGETS.pushups.repsMax ?? 10},
+    ),
+    reps(
+      'Тяга резинки сидячи',
+      PROGRAM_TARGETS.bandRow.sets,
+      PROGRAM_TARGETS.bandRow.reps,
+      PROGRAM_TARGETS.bandRow.rest,
+      'Сидячи на підлозі — ноги відпочивають. Тягни до нижніх ребер, зводь лопатки.',
+      {repsMax: PROGRAM_TARGETS.bandRow.repsMax ?? 15},
+    ),
+  );
+
+  if (isDeadbug) {
+    rows.push(
+      reps(
+        'Мертвий жук',
+        PROGRAM_TARGETS.deadbug.sets,
+        PROGRAM_TARGETS.deadbug.reps,
+        PROGRAM_TARGETS.deadbug.rest,
+        'Протилежні рука й нога; поперек щільно притиснутий до підлоги.',
+        {perSide: true},
+      ),
+    );
+  } else {
+    rows.push(
+      reps(
+        'Колесо з колін',
+        PROGRAM_TARGETS.wheel.sets,
+        PROGRAM_TARGETS.wheel.reps,
+        PROGRAM_TARGETS.wheel.rest,
+        'Комфортна амплітуда без прогину попереку.',
+        {repsMax: PROGRAM_TARGETS.wheel.repsMax ?? 6},
+      ),
+    );
+  }
+
+  rows.push(
+    reps(
+      'Прес: обидві руки до стоп',
+      2,
+      10,
+      60,
+      'Лежачи на спині, ноги зігнуті на підлозі. Плавний підйом тулуба без ривків шиєю.',
+    ),
+  );
+
+  return {
+    type: 'strength',
+    extraWorkoutKind: 'no-legs',
+    title: 'Без ніг (верх і кор)',
+    minutes: '30–40',
+    pullLevel: plan.level,
+    pullPlan: plan,
+    warmup: {
+      name: 'Розминка верху й плечей',
+      seconds: warmSeconds,
+      parts: warmParts,
+      reason: 'Акцент на плечі, лопатки, кисті, груди й спину — без навантаження на ноги.',
+    },
+    cooldown: null,
+    rows,
+  };
+}
+
+export function buildNoUpperWorkoutSession(state: ForgeState): SessionPlan {
+  const warmItems: [string, number][] = [
+    ['walk', 60],
+    ['anklePrep', 50],
+    ['hips', 50],
+    ['gluteBridgePrep', 55],
+    ['legs', 55],
+    ['lunges', 50],
+  ];
+  const warmParts = makePrepWarmupParts(warmItems);
+  const warmSeconds = warmParts.reduce((n, p) => n + p.seconds, 0);
+
+  const warm = makeRow(
+    'Розминка ніг і таза',
+    `${Math.ceil(warmSeconds / 60)} хв`,
+    '—',
+    'Цільовий прогрів колін, гомілкостопів, таза й сідниць. Верхня частина тіла повністю відпочиває.',
+    {
+      kind: 'warm',
+      seconds: warmSeconds,
+      parts: warmParts,
+      dynamicWarmup: true,
+    },
+  );
+
+  const reps = (
+    name: string,
+    sets: number,
+    n: number,
+    rest = 60,
+    note = '',
+    extra: Partial<SessionRow> = {},
+  ) => {
+    const effN = getGlobalExerciseTarget(name, n, state.exerciseProgress);
+    const maxReps = extra.repsMax ? Math.max(effN, extra.repsMax) : undefined;
+    return makeRow(
+      name,
+      `${sets} × ${effN}${maxReps ? '–' + maxReps : ''}${extra.perSide ? ' на ногу' : ''}`,
+      `${rest} с`,
+      note,
+      {
+        kind: 'reps',
+        setsCount: sets,
+        reps: effN,
+        restSeconds: rest,
+        ...extra,
+        repsMax: maxReps,
+      },
+    );
+  };
+
+  const rows: SessionRow[] = [
+    warm,
+    reps(
+      'Присідання без стрибка',
+      Math.max(3, PROGRAM_TARGETS.squats.sets + 1),
+      PROGRAM_TARGETS.squats.reps,
+      75,
+      'Контроль колін і стабільний корпус. Руки вільно перед собою, без навантаження на верх.',
+    ),
+    reps(
+      'Зворотні випади',
+      Math.max(3, PROGRAM_TARGETS.lunges.sets + 1),
+      PROGRAM_TARGETS.lunges.reps,
+      75,
+      'Крок назад, коліно в напрямку носка; рівномірно на обидві ноги.',
+      {perSide: true, repsMax: PROGRAM_TARGETS.lunges.repsMax ?? 10},
+    ),
+    reps(
+      'Сідничний міст',
+      Math.max(3, PROGRAM_TARGETS.bridge.sets + 1),
+      PROGRAM_TARGETS.bridge.reps,
+      60,
+      'Лежачи на спині, руки розслаблені вздовж тіла. Стискай сідниці у верхній точці без прогину попереку.',
+    ),
+    reps(
+      'Підйоми на носки',
+      3,
+      15,
+      45,
+      'Плавний підйом на носки з паузою 1 с угорі та контрольованим опусканням. Руки не задіяні.',
+      {exerciseId: 'lower-body'},
+    ),
+    reps(
+      'Мертвий жук',
+      PROGRAM_TARGETS.deadbug.sets,
+      PROGRAM_TARGETS.deadbug.reps,
+      PROGRAM_TARGETS.deadbug.rest,
+      'Кор лежачи на спині без упору на руки; поперек стабільний.',
+      {perSide: true},
+    ),
+    reps(
+      'Прес: обидві руки до стоп',
+      2,
+      10,
+      60,
+      'Лежачи на спині, спокійний підйом тулуба без напруження плечей та шиї.',
+    ),
+  ];
+
+  return {
+    type: 'strength',
+    extraWorkoutKind: 'no-upper',
+    title: 'Без верху (ноги і кор)',
+    minutes: '30–40',
+    warmup: {
+      name: 'Розминка ніг і таза',
+      seconds: warmSeconds,
+      parts: warmParts,
+      reason: 'Акцент на коліна, гомілкостопи, таз, сідниці й кор — верхня частина тіла відпочиває.',
+    },
+    cooldown: null,
+    rows,
+  };
+}
+
+export function buildExtraWorkoutSession(
+  kind: ExtraWorkoutKind,
+  state: ForgeState,
+  today = dateISO(),
+): SessionPlan {
+  if (kind === 'no-legs') return buildNoLegsWorkoutSession(state, today);
+  if (kind === 'no-upper') return buildNoUpperWorkoutSession(state);
+  return buildReturnWorkoutSession(state);
 }
 
 export function buildSessionPlan(
@@ -804,7 +1151,18 @@ export function makeReturnWorkout(
   now = Date.now(),
   id = crypto.randomUUID(),
 ): WorkoutSession {
-  const sess = buildReturnWorkoutSession(state);
+  return makeExtraWorkout('return', state, date, now, id);
+}
+
+export function makeExtraWorkout(
+  kind: ExtraWorkoutKind,
+  state: ForgeState,
+  date = dateISO(),
+  now = Date.now(),
+  id = crypto.randomUUID(),
+): WorkoutSession {
+  const sess = buildExtraWorkoutSession(kind, state, date);
+  const isReturn = kind === 'return';
   return {
     id,
     week: state.week,
@@ -813,9 +1171,11 @@ export function makeReturnWorkout(
     band: state.band || PROFILE.band,
     date,
     cycleId: 'forge8:' + state.start,
-    isReturnWorkout: true,
-    returnWorkout: true,
+    isReturnWorkout: isReturn,
+    returnWorkout: isReturn,
+    extraWorkoutKind: kind,
     warmup: sess.warmup || null,
+    pullPlan: sess.pullPlan || null,
     title: sess.title,
     programRevision: PROGRAM_REVISION,
     complexRepProgress: 0,

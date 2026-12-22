@@ -199,7 +199,13 @@ export function DiaryView({state, onDeleteLog}: DiaryViewProps) {
                         ) : (
                           <span className="text-[#F2A98C]">Частково</span>
                         )}
-                        {l.isReturnWorkout || l.returnWorkout ? ' · Втягувальне (Full-Body)' : ''}
+                        {l.isReturnWorkout || l.returnWorkout
+                          ? ' · Втягувальне (Full-Body)'
+                          : l.extraWorkoutKind === 'no-legs'
+                            ? ' · Додатково (без ніг)'
+                            : l.extraWorkoutKind === 'no-upper'
+                              ? ' · Додатково (без верху)'
+                              : ''}
                       </p>
                       <h3 className="text-sm font-bold text-[#F2F6EB] mt-0.5 truncate">
                         {l.title || `Заняття рівня ${l.week}`}

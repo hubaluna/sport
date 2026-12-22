@@ -311,7 +311,13 @@ export function RunnerView({
             <div>
               <p className="text-[11px] font-semibold text-[#CEFA42]">
                 {active.status === 'interrupted' ? 'Заняття зупинено' : 'Заняття завершено'}
-                {active.isReturnWorkout || active.returnWorkout ? ' · Втягувальне (Full-Body)' : ''}
+                {active.isReturnWorkout || active.returnWorkout
+                  ? ' · Втягувальне (Full-Body)'
+                  : active.extraWorkoutKind === 'no-legs'
+                    ? ' · Додатково (без ніг)'
+                    : active.extraWorkoutKind === 'no-upper'
+                      ? ' · Додатково (без верху)'
+                      : ''}
               </p>
               <h1 className="font-display text-2xl font-bold text-[#F2F6EB]">{active.title}</h1>
             </div>

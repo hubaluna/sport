@@ -28,12 +28,13 @@ import {
   toNextFromRest,
   workoutLog,
 } from './engine/workout';
-import {makeReturnWorkout, makeWorkout} from './engine/session';
+import {makeExtraWorkout, makeWorkout} from './engine/session';
 import {useOnlineStatus} from './hooks/useOnlineStatus';
 import {usePWAInstall} from './hooks/usePWAInstall';
 import {useWakeLock} from './hooks/useWakeLock';
 import type {
   AssistanceType,
+  ExtraWorkoutKind,
   ForgeState,
   TabRoute,
   Wellbeing,
@@ -477,9 +478,9 @@ export default function App() {
     navigate('train');
   };
 
-  const handleStartReturnWorkout = () => {
+  const handleStartExtraWorkout = (kind: ExtraWorkoutKind) => {
     void unlockAudio();
-    const session = makeReturnWorkout(state, dateISO(), Date.now());
+    const session = makeExtraWorkout(kind, state, dateISO(), Date.now());
     setPendingWorkout(session);
     navigate('train');
   };
@@ -649,7 +650,7 @@ export default function App() {
             onSelectWeek={(week) => commitState((prev) => ({...prev, week}))}
             onSelectDay={(day) => commitState((prev) => ({...prev, selectedDay: day}))}
             onStartWorkout={handleStartWorkout}
-            onStartReturnWorkout={handleStartReturnWorkout}
+            onStartExtraWorkout={handleStartExtraWorkout}
             onResumeWorkout={() => navigate('train')}
             onOpenExerciseHelp={handleOpenExerciseHelp}
             onNavigate={navigate}
@@ -877,7 +878,12 @@ export default function App() {
                     nextCoach.pushAt = now;
                   }
 
-                  if (cur.returnWorkout || cur.isReturnWorkout || !finalLog.completed) {
+                  if (
+                    cur.returnWorkout ||
+                    cur.isReturnWorkout ||
+                    cur.extraWorkoutKind ||
+                    !finalLog.completed
+                  ) {
                     return {
                       ...prev,
                       coach: nextCoach,

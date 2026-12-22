@@ -828,6 +828,22 @@ export const EXERCISES: Record<string, ExerciseHelp> = {
     easier: 'Зменш амплітуду, залиш рух комфортним.',
     query: 'standing scapular retraction depression beginner',
   },
+  calfRaise: {
+    name: 'Підйоми на носки',
+    category: 'Ноги · литки й гомілкостопи',
+    muscles: 'Литкові м’язи, стабілізатори гомілкостопа.',
+    why: 'Зміцнює литки й гомілкостопи без навантаження на верхню частину тіла.',
+    setup: 'Стань рівно, стопи на ширині таза; за потреби злегка торкнися стіни пальцями для рівноваги.',
+    steps: [
+      'Плавно піднімися максимально високо на носки, переносячи вагу ближче до великого пальця.',
+      'Зафіксуй верхню точку на 1 секунду.',
+      'Повільно й під контролем опусти п’яти на підлогу.',
+    ],
+    tempo: '1 с вгору · 1 с пауза · 2 с вниз.',
+    mistakes: ['Пружинити без контролю.', 'Завалювати стопи на зовнішній край.'],
+    easier: 'Зменш кількість повторень або виконуй на рівній підлозі з меншою амплітудою.',
+    query: 'standing bodyweight calf raise proper form',
+  },
 };
 
 for (const [key, item] of Object.entries(COOL_LIBRARY)) {
@@ -871,6 +887,7 @@ export function exerciseHelpKey(name: string): string | null {
   if (n.includes('легка планка')) return 'highPlank';
   if (n.includes('присідання')) return 'squat';
   if (n.includes('нахили')) return 'hipHinge';
+  if (n.includes('підйоми на носки')) return 'calfRaise';
   if (n.includes('литка')) return 'calf';
   if (n.includes('грудні м’язи')) return 'chest';
   return null;

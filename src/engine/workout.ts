@@ -404,6 +404,7 @@ export function workoutLog(
     ...previous,
     returnWorkout: !!a.returnWorkout,
     isReturnWorkout: !!a.isReturnWorkout,
+    extraWorkoutKind: a.extraWorkoutKind,
     pullPlan: a.pullPlan || null,
     pullQuality,
     id: a.id,

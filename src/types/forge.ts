@@ -129,6 +129,8 @@ export interface SessionRow {
   testMax?: number;
 }
 
+export type ExtraWorkoutKind = 'return' | 'no-legs' | 'no-upper';
+
 export interface SessionPlan {
   type: 'rest' | 'cardio' | 'strength' | 'complex' | 'test' | 'return';
   title: string;
@@ -140,6 +142,7 @@ export interface SessionPlan {
   cooldown?: CooldownPlan | null;
   returnWorkout?: boolean;
   isReturnWorkout?: boolean;
+  extraWorkoutKind?: ExtraWorkoutKind;
   returnInfo?: {gap: number; remaining: number} | null;
 }
 
@@ -212,6 +215,7 @@ export interface WorkoutSession {
   plannedDate?: string;
   returnWorkout?: boolean;
   isReturnWorkout?: boolean;
+  extraWorkoutKind?: ExtraWorkoutKind;
   returnInfo?: {gap: number; remaining: number} | null;
   warmup?: WarmupPlan | null;
   cooldown?: CooldownPlan | null;
@@ -262,6 +266,7 @@ export interface WorkoutLog {
   plannedDate?: string;
   returnWorkout?: boolean;
   isReturnWorkout?: boolean;
+  extraWorkoutKind?: ExtraWorkoutKind;
   pullPlan?: PullPlan | null;
   pullQuality?: boolean;
   plannedComplex?: ComplexSpec | null;
