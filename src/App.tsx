@@ -630,8 +630,8 @@ export default function App() {
       <main
         className={
           isFullscreenMode
-            ? 'flex-1 mx-auto w-full max-w-6xl px-3 sm:px-6 py-1'
-            : 'flex-1 mx-auto w-full max-w-6xl px-3.5 sm:px-6 pt-3 pb-18 md:pb-8'
+            ? 'flex-1 mx-auto w-full max-w-6xl px-3 sm:px-6 pt-1 pb-safe'
+            : 'flex-1 mx-auto w-full max-w-6xl px-3.5 sm:px-6 pt-3 pb-nav-safe md:pb-8'
         }
       >
         {(route === 'home' || route === 'plan') && (

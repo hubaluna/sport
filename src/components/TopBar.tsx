@@ -28,7 +28,7 @@ export function TopBar({
   const hasResumable = activeWorkout && activeWorkout.phase !== 'summary';
 
   return (
-    <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-[#111310]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-30 border-b border-white/10 bg-[#111310]/90 backdrop-blur-md pt-safe-top">
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-4 px-3.5 sm:px-6 md:gap-8">
         <a
           href="#home"

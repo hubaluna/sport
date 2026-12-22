@@ -1,6 +1,6 @@
 import targetsData from './targets.json';
 
-export const APP_VERSION = '5.5';
+export const APP_VERSION = '5.6';
 export const PROGRAM_REVISION = 'crossfit-2026-10-v4.0';
 
 export const PROFILE = {

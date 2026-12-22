@@ -17,9 +17,9 @@ export function BottomNav({currentRoute, onNavigate}: BottomNavProps) {
   return (
     <nav
       aria-label="Мобільна навігація"
-      className="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#111310]/95 backdrop-blur-md pb-safe"
+      className="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#111310]/95 backdrop-blur-md pt-1 pb-safe"
     >
-      <div className="grid grid-cols-4 items-center h-13 px-2">
+      <div className="grid grid-cols-4 items-center h-12 px-2">
         {TABS.map(({route, label, icon: Icon}) => {
           const active =
             currentRoute === route ||

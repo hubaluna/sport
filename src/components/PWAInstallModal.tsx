@@ -27,7 +27,7 @@ export function PWAInstallModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-white/15 bg-[#191D16] p-6 text-[#F2F6EB] shadow-2xl">
+      <div className="w-full max-w-md rounded-t-3xl sm:rounded-2xl border border-white/15 bg-[#191D16] p-6 pb-modal-safe sm:pb-6 text-[#F2F6EB] shadow-2xl">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
           <div>
             <p className="text-xs font-medium text-[#CEFA42]">Встановлення PWA</p>

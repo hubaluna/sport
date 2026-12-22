@@ -167,11 +167,11 @@ export function HomeView({
             id="week-select"
             value={state.week}
             onChange={(e) => onSelectWeek(Number(e.target.value))}
-            className="min-h-[38px] max-w-[130px] rounded-xl border border-white/10 bg-[#191D16] px-2.5 py-1 text-xs font-semibold text-[#F2F6EB] focus-visible:outline-2 focus-visible:outline-[#CEFA42]"
+            className="min-h-[38px] rounded-xl border border-white/10 bg-[#191D16] px-2.5 py-1 text-xs font-semibold text-[#F2F6EB] focus-visible:outline-2 focus-visible:outline-[#CEFA42]"
           >
             {WEEKS.map((w, idx) => (
               <option key={idx + 1} value={idx + 1}>
-                Рівень {idx + 1} · {w.name}
+                Рівень {idx + 1}
               </option>
             ))}
           </select>

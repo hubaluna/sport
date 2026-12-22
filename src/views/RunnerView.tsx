@@ -166,7 +166,7 @@ export function RunnerView({
   if (pendingWorkout) {
     const warm = pendingWorkout.warmup;
     return (
-      <div className="mx-auto max-w-xl h-[calc(100dvh-3.75rem)] flex flex-col justify-between py-2 overflow-hidden">
+      <div className="mx-auto max-w-xl fullscreen-stage flex flex-col justify-between py-2 overflow-hidden">
         <section className="flex-1 min-h-0 flex flex-col justify-between rounded-2xl border border-[#CEFA42]/35 bg-[#191D16] p-4 sm:p-5 overflow-hidden">
           <div className="space-y-2.5 overflow-y-auto pr-0.5">
             <div>
@@ -530,7 +530,7 @@ export function RunnerView({
   })();
 
   return (
-    <div className="mx-auto max-w-xl h-[calc(100dvh-3.75rem)] max-h-[820px] flex flex-col justify-between gap-2 py-1 overflow-hidden">
+    <div className="mx-auto max-w-xl fullscreen-stage max-h-[820px] flex flex-col justify-between gap-2 py-1 overflow-hidden">
       {/* Compact Header with progress + controls */}
       <div className="shrink-0 rounded-2xl border border-white/10 bg-[#191D16] px-3.5 py-2 space-y-1.5">
         <div className="flex items-center justify-between gap-2">

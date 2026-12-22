@@ -59,7 +59,7 @@ export function ExerciseHelpModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-white/15 bg-[#191D16] p-5 sm:p-6 text-[#F2F6EB] shadow-2xl">
+      <div className="w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-t-3xl sm:rounded-2xl border border-white/15 bg-[#191D16] p-5 pb-modal-safe sm:p-6 text-[#F2F6EB] shadow-2xl">
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
           <div>
             <p className="text-xs font-medium text-[#CEFA42]">{help.category}</p>

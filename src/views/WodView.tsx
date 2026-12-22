@@ -53,7 +53,7 @@ export function WodView({
 
   if (w.done || w.round >= 5) {
     return (
-      <div className="mx-auto max-w-lg h-[calc(100dvh-3.75rem)] max-h-[820px] flex flex-col justify-between py-2 overflow-hidden">
+      <div className="mx-auto max-w-lg fullscreen-stage max-h-[820px] flex flex-col justify-between py-2 overflow-hidden">
         <section className="flex-1 min-h-0 flex flex-col justify-between rounded-2xl border border-[#CEFA42]/40 bg-[#191D16] p-5 overflow-hidden">
           <div className="space-y-2">
             <p className="text-xs font-semibold text-[#CEFA42]">WOD завершено</p>
@@ -101,7 +101,7 @@ export function WodView({
   }
 
   return (
-    <div className="mx-auto max-w-lg h-[calc(100dvh-3.75rem)] max-h-[820px] flex flex-col justify-between py-1 overflow-hidden">
+    <div className="mx-auto max-w-lg fullscreen-stage max-h-[820px] flex flex-col justify-between py-1 overflow-hidden">
       <section className="flex-1 min-h-0 flex flex-col justify-between rounded-2xl border border-[#CEFA42]/40 bg-[#191D16] p-4 sm:p-5 overflow-hidden">
         <div className="flex items-center justify-between text-xs text-[#9FA995] shrink-0">
           <span className="font-semibold text-[#CEFA42]">WOD · ліміт 22:00</span>
