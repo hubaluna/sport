@@ -377,6 +377,7 @@ export interface PrepLibraryItem {
   reps?: boolean;
   why: string;
   tech: string;
+  query?: string;
 }
 
 export interface CoolLibraryItem {

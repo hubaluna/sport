@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {EXERCISES, PREP_LIBRARY, exerciseHelpKey} from '../src/data/exercises';
 import {PROGRAM_REVISION} from '../src/data/program';
 import {
   calendarDay,
@@ -462,6 +463,16 @@ test('Extra workouts (no-legs & no-upper) isolate target muscles, validate clean
     noUpper.steps.some((st) => /віджиман|підтягуван|тяга резинки|колесо/i.test(st.name)),
     false,
   );
+});
+
+test('All warmup and main exercises resolve to clean English YouTube queries', () => {
+  for (const item of Object.values(PREP_LIBRARY)) {
+    const k = exerciseHelpKey(item.name);
+    assert.ok(k, `Missing help key for warmup exercise: ${item.name}`);
+    const help = EXERCISES[k!];
+    assert.ok(help?.query, `Missing YouTube query for: ${item.name}`);
+    assert.equal(/[а-яіїєґ]/i.test(help.query), false, `Query must be English for: ${item.name}`);
+  }
 });
 
 console.log(`\nAll ${passed} tests passed!`);

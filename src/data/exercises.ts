@@ -12,6 +12,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Легка активація лопаток без вису на вазі тіла.',
     tech: '5 плавних рухів: стоячи, легко зведи й опусти лопатки, потім розслаб. Без максимального напруження й прогину попереку.',
+    query: 'standing scapular retraction depression warmup',
   },
   latPrep: {
     name: 'Легка тяга резинки зверху',
@@ -24,6 +25,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує спину до підготовчої тяги без невдалих підтягувань.',
     tech: '4–5 дуже легких тяг до грудей. Перевір цілу резинку та кріплення. Не висни й не роби максимальних спроб; решта часу — відпочинок.',
+    query: 'resistance band lat pulldown warmup proper form',
   },
   recovery: {
     name: 'Відновлення перед тестом',
@@ -35,6 +37,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Зберігає сили перед контрольною спробою.',
     tech: 'Вирівняй дихання. Без додаткових підходів. Перевір місце й техніку старту.',
+    query: 'breathing recovery before max pull up test',
   },
   walk: {
     name: 'Ходьба на місці з рухами рук',
@@ -46,6 +49,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Поступово підвищує температуру тіла й частоту дихання.',
     tech: 'Почни спокійно, поступово прискорюй крок і додай м’які махи руками.',
+    query: 'marching in place arm swings warmup',
   },
   shoulders: {
     name: 'Обертання плечей',
@@ -57,6 +61,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Готує плечі до тяги й упору.',
     tech: 'По 30 с плавних обертів уперед і назад, без ривків.',
+    query: 'shoulder circles arm circles warmup mobility',
   },
   wrists: {
     name: 'Розминка кистей і ліктів',
@@ -68,6 +73,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Готує хват і суглоби рук до навантаження.',
     tech: 'Плавно обертай кистями, згинай і розгинай лікті; не тисни на суглоби.',
+    query: 'wrist and elbow joint circles warmup',
   },
   scap: {
     name: 'Лопаткові підтягування · легко',
@@ -80,6 +86,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Активує стабілізатори лопаток без втоми рук.',
     tech: '2×4–5; лікті прямі. Між короткими підходами відпочинь. Допомагай стопами зі стійкої опори, якщо вона є; без неї скороти обсяг.',
+    query: 'scapular pull ups tutorial proper form',
   },
   chest: {
     name: 'Динамічне розкриття грудної клітки',
@@ -91,6 +98,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Готує рухливість грудного відділу й плечей.',
     tech: 'Плавно відводь руки вбік і зводь лопатки. Не прогинай поперек.',
+    query: 'standing dynamic chest opener arm swings warmup',
   },
   legs: {
     name: 'Присідання й рухливість таза',
@@ -103,6 +111,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує ноги та контроль колін.',
     tech: '8–10 повільних присідань у комфортній глибині. Додай легкі перекати зі стопи на стопу.',
+    query: 'bodyweight squat hip mobility warmup drill',
   },
   rowPrep: {
     name: 'Легка тяга резинки сидячи',
@@ -115,6 +124,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує горизонтальну тягу, якщо вона є в основному плані.',
     tech: '4–6 легких повторень із вільним запасом; решта часу — відпочинок.',
+    query: 'seated resistance band row proper form',
   },
   pullPrep: {
     name: 'Підготовчі підтягування з резинкою',
@@ -127,6 +137,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Репетиція основної тяги з мінімальним обсягом.',
     tech: 'Лише 1×1–2 легких повторення; решта вікна — відпочинок. Якщо це близько до максимуму, заміни легкими рухами лопаток, не виснажуйся.',
+    query: 'band assisted pull up proper form beginner',
   },
   pushPrep: {
     name: 'Легкі віджимання',
@@ -139,6 +150,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує упор і жим без втоми.',
     tech: '3–5 легких віджимань біля стіни або від надійної опори. Решта часу — відпочинок.',
+    query: 'incline wall push up warmup proper form',
   },
   hips: {
     name: 'Рухливість таза й гомілкостопів',
@@ -150,6 +162,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Готує нижні кінцівки до випадів і приземлень.',
     tech: 'Плавні рухи тазом, перекати стопами й м’які підйоми на носки.',
+    query: 'hip circles and ankle mobility warmup routine',
   },
   lunges: {
     name: 'Легкі випади назад',
@@ -162,6 +175,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Репетирує односторонній рух і рівновагу.',
     tech: 'По 4–5 контрольованих випадів на ногу. Коліна в напрямку носків.',
+    query: 'bodyweight reverse lunge warmup proper form',
   },
   core: {
     name: 'Мертвий жук · активація кора',
@@ -174,6 +188,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує стабілізацію попереку до колеса та комплексу.',
     tech: '4–6 повільних рухів на сторону, поперек стабільний. Не затримуй дихання.',
+    query: 'dead bug core exercise proper form tutorial',
   },
   plank: {
     name: 'Планка з відведенням ніг',
@@ -186,6 +201,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує корпус і плечі до динамічного упору.',
     tech: 'Короткий упор, по 4 відведення ногою кроком. Відпочивай у решті вікна; не тримай планку хвилину до втоми.',
+    query: 'high plank side toe taps core warmup',
   },
   rehearsal: {
     name: 'Пробний мініраунд',
@@ -198,6 +214,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Репетирує переходи, невисокі стрибки й контроль приземлення.',
     tech: '3 легкі віджимання, 4 стрибки обома ногами до грудей і назад, 2 невисокі стрибки з присіду, 4 підйоми тулуба. Приземляйся тихо. Решта часу — відновлення.',
+    query: 'bodyweight conditioning warmup squats pushups plank tuck',
   },
   landing: {
     name: 'Підготовка до стрибків',
@@ -210,6 +227,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Готує контрольоване приземлення.',
     tech: '4 підйоми на носки, потім 2–3 дуже низькі стрибки з м’яким приземленням. За дискомфорту — лише кроки.',
+    query: 'pogo jumps soft landing squat jump warmup',
   },
   mobility: {
     name: 'Легка мобільність усього тіла',
@@ -221,6 +239,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'М’яко готує рухливість до ходьби.',
     tech: 'Легкі повороти грудного відділу, рухи плечима й тазом, без болю.',
+    query: 'full body gentle joint mobility warmup',
   },
   rotatorCuff: {
     name: 'Ротатори плеча й лопатки (Y-W)',
@@ -233,6 +252,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Прогріває глибокі стабілізатори плеча, захищаючи суглоб у підтягуваннях, тягах і віджиманнях.',
     tech: '6–8 повільних підйомів рук у позицію Y і зведення ліктів у W зі зведенням лопаток. Без ривків і підняття плечей до вух.',
+    query: 'standing Y W shoulder warmup rotator cuff exercise',
   },
   wristLoad: {
     name: 'Підготовка кистей і ліктів в упорі',
@@ -244,6 +264,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Адаптує кисті, лікті та передпліччя до навантаження вагою тіла у віджиманнях, планці й колесі.',
     tech: 'Упор на колінах: плавні похитування вперед-назад і по колу на долонях (20 с), потім розверни пальці вбік і м’яко перенеси вагу з руки на руку.',
+    query: 'quadruped wrist rocks mobility warmup pushups',
   },
   gluteBridgePrep: {
     name: 'Активація сідниць і таза',
@@ -256,6 +277,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     reps: true,
     why: 'Вмикає сідничні м’язи та розвантажує поперек і коліна перед присіданнями, випадами й стрибками.',
     tech: '6–8 повільних підйомів таза лежачи з паузою 2 с у верхній точці. Не прогинай поперек, стискай сідниці.',
+    query: 'glute bridge activation hold warmup proper form',
   },
   anklePrep: {
     name: 'Розігрів колін і гомілкостопів',
@@ -267,6 +289,7 @@ export const PREP_LIBRARY: Record<string, PrepLibraryItem> = {
     equipment: [],
     why: 'Прогріває зв’язки колін та гомілкостопів перед присіданнями, випадами й стрибками.',
     tech: '15 с плавних нахилів коліна вперед над носком (п’ята на підлозі) на кожну ногу + 10 контрольованих підйомів на носки.',
+    query: 'knee over toe ankle dorsiflexion mobility warmup',
   },
 };
 
@@ -846,6 +869,20 @@ export const EXERCISES: Record<string, ExerciseHelp> = {
   },
 };
 
+for (const [key, item] of Object.entries(PREP_LIBRARY)) {
+  EXERCISES['prep-' + key] = {
+    name: item.name,
+    category: 'Розминка · цільовий розігрів',
+    muscles: item.muscles.length ? item.muscles.join(', ') : undefined,
+    why: item.why,
+    setup: 'Спокійна, стійка позиція. Рухайся плавно й без болю.',
+    steps: item.tech.split(/[.!?]+\s+/).filter(Boolean),
+    mistakes: ['Робити ривки або поспішати.', 'Виконувати рух через різкий біль.'],
+    easier: 'Зменш амплітуду або темп; за дискомфорту пропусти рух.',
+    query: item.query || 'bodyweight warmup mobility exercise',
+  };
+}
+
 for (const [key, item] of Object.entries(COOL_LIBRARY)) {
   EXERCISES['cool-' + key] = {
     name: item.name,
@@ -863,6 +900,21 @@ export function exerciseHelpKey(name: string): string | null {
   const n = String(name || '').toLowerCase();
   const exact = Object.keys(EXERCISES).find((key) => EXERCISES[key].name.toLowerCase() === n);
   if (exact) return exact;
+  if (n.includes('ротатори плеча') || n.includes('y-w')) return 'prep-rotatorCuff';
+  if (n.includes('кистей і ліктів в упорі')) return 'prep-wristLoad';
+  if (n.includes('активація сідниць')) return 'prep-gluteBridgePrep';
+  if (n.includes('розігрів колін і гомілкостопів')) return 'prep-anklePrep';
+  if (n.includes('розкриття грудної клітки')) return 'prep-chest';
+  if (n.includes('планка з відведенням ніг')) return 'prep-plank';
+  if (n.includes('рухливість таза й гомілкостопів') || n.includes('обертання тазом')) return 'prep-hips';
+  if (n.includes('обертання плечей') || n.includes('колові рухи плечима')) return 'prep-shoulders';
+  if (n.includes('розминка кистей') || n.includes('розігрів кистей')) return 'prep-wrists';
+  if (n.includes('ходьба на місці')) return 'prep-walk';
+  if (n.includes('підготовка до стрибків')) return 'prep-landing';
+  if (n.includes('пробний мініраунд')) return 'prep-rehearsal';
+  if (n.includes('легкі випади')) return 'prep-lunges';
+  if (n.includes('присідання й рухливість')) return 'prep-legs';
+  if (n.includes('повороти корпусу') || n.includes('мобільність')) return 'prep-mobility';
   if (n.includes('часткове підтягування')) return 'partialPull';
   if (n.includes('лопатки біля стіни')) return 'wallScap';
   if (n.includes('тяга резинки сидячи')) return 'seatedRow';
